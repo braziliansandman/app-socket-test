@@ -1,0 +1,13 @@
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "python -m gunicorn -k eventlet -b 0.0.0.0:$PORT test_socket:app"
+
+[[services]]
+name = "web"
+type = "web"
+run = "python -m gunicorn -k eventlet -b 0.0.0.0:$PORT test_socket:app"
+
+[variables]
+FLASK_ENV = "production"

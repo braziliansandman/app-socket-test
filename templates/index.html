@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste WebSocket Flask-SocketIO</title>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <h1>Teste WebSocket</h1>
+    <input id="msg" placeholder="Digite uma mensagem">
+    <button onclick="sendMsg()">Enviar</button>
+    <ul id="chat"></ul>
+    <script>
+        const socket = io();
+        socket.on('connect', () => {
+            console.log('Conectado ao WebSocket');
+        });
+        socket.on('message', function(msg) {
+            const li = document.createElement('li');
+            li.textContent = msg;
+            document.getElementById('chat').appendChild(li);
+        });
+        function sendMsg() {
+            const val = document.getElementById('msg').value;
+            socket.emit('message', val);
+        }
+    </script>
+</body>
+</html>
